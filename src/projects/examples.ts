@@ -129,6 +129,18 @@ export const examples = [
     }},
   },
   {
+    repository: 'spring-mybatis-dual-pool-test', group: 'lab', build: 'maven',
+    stack: ['Java 8', 'Spring MVC', 'MyBatis', 'HikariCP', 'H2'],
+    content: {ko: {
+      title: 'MyBatis 업무·로그 커넥션 풀 분리',
+      summary: '업무 조회와 감사 로그에 별도 HikariCP 풀을 연결하고, 로그 풀 장애 시 업무 응답을 유지하는 예제입니다.',
+      features: ['업무용·로그용 DataSource와 MyBatis 매퍼를 각각 연결합니다.', 'H2에서 공통 풀과 분리 풀의 로그 연결 점유 시나리오를 비교할 수 있습니다.'],
+      structure: [['src/main/java/io/github/parkwoong/dualpool/config/DatabaseConfig.java', '두 HikariCP 풀과 MyBatis 세션 구성'], ['src/main/java/io/github/parkwoong/dualpool/ItemService.java', '업무 조회와 감사 로그 처리'], ['src/main/java/io/github/parkwoong/dualpool/ItemController.java', '항목 조회와 풀 상태 API']],
+      setup: 'JDK 8과 Maven으로 실행합니다. H2 샘플 DB가 자동으로 준비되므로 외부 DB는 필요하지 않습니다.',
+      requests: [{name: '샘플 항목 조회', method: 'GET', path: '/api/items/1', expected: 'HTTP 200, id 1과 sample item 이름을 가진 항목'}, {name: '두 풀 상태 조회', method: 'GET', path: '/api/pools', expected: 'HTTP 200, business와 audit 풀의 이름·활성·대기 연결 수'}],
+    }},
+  },
+  {
     repository: 'spring-mybatis-test', group: 'lab', build: 'maven',
     stack: ['Java 8', 'Spring MVC', 'MyBatis', 'H2', 'JUnit'],
     content: {ko: {
@@ -148,6 +160,31 @@ export const examples = [
       features: ['누락되거나 형식이 잘못된 Basic 헤더를 구분합니다.', '인가 코드와 클라이언트 정보를 인코딩하고 미리보기 응답에서 시크릿을 마스킹합니다.'],
       structure: [['src/main/java/io/github/parkwoong/oauth/HttpUtils.java', 'HTTP Basic 헤더 파싱'], ['src/main/java/io/github/parkwoong/oauth/AuthorizationCodeForm.java', '토큰 요청 폼 인코딩'], ['src/main/java/io/github/parkwoong/oauth/TokenRequestController.java', '헤더 검사와 폼 미리보기 API']],
       requests: [{name: 'Basic 헤더 확인', method: 'POST', path: '/api/oauth/basic', auth: 'Basic Auth에 사용자 이름 sample, 테스트용 비밀번호 example을 입력합니다.', expected: 'HTTP 200, clientId와 secretPresent 필드'}, {name: '인가 코드 폼 미리보기', method: 'POST', path: '/api/oauth/form', mediaType: 'application/json', body: {"code": "abc", "clientId": "sample", "clientSecret": "example", "redirectUri": "http://localhost/callback"}, expected: 'HTTP 200, client_secret이 REDACTED로 표시된 폼'}],
+    }},
+  },
+  {
+    repository: 'spring-scheduling-test', group: 'lab', build: 'maven',
+    stack: ['Java 8', 'Spring Boot', 'Spring Scheduling', 'Spring MVC', 'JUnit'],
+    content: {ko: {
+      title: 'Spring 정기 작업 실행',
+      summary: '@Scheduled로 작업을 10초마다 실행하고 REST API에서 실행 횟수를 확인하는 예제입니다.',
+      features: ['application.yml의 cron 표현식으로 실행 주기를 설정합니다.', '실행 횟수는 메모리에 저장하며 수동 실행 API도 제공합니다.'],
+      structure: [['src/main/java/io/github/parkwoong/scheduling/SpringScheduledRunner.java', '@Scheduled 작업 실행'], ['src/main/java/io/github/parkwoong/scheduling/SampleTask.java', '실행 횟수와 로그 기록'], ['src/main/java/io/github/parkwoong/scheduling/SchedulingController.java', '상태 조회와 수동 실행 API']],
+      setup: 'JDK 8과 Maven으로 실행합니다. 별도 서비스 없이 시작되며, 자동 실행 결과는 약 10초 뒤 상태 API에서 확인할 수 있습니다.',
+      requests: [{name: '스케줄 상태 조회', method: 'GET', path: '/api/schedule/status', expected: 'HTTP 200, runs와 lastSource 필드. 자동 실행 뒤 lastSource는 spring'}, {name: '작업 수동 실행', method: 'POST', path: '/api/schedule/run', expected: 'HTTP 200, 증가한 runs와 lastSource가 manual인 응답'}],
+    }},
+  },
+  {
+    repository: 'spring-slack-notification-test', group: 'lab', build: 'maven',
+    stack: ['Java 8', 'Spring MVC', 'Slack Incoming Webhook', 'JUnit'],
+    content: {ko: {
+      title: 'Slack 웹훅 알림',
+      summary: 'REST API로 받은 텍스트를 Slack Incoming Webhook에 전송하는 예제입니다.',
+      features: ['웹훅 URL은 환경 변수에서 읽고 요청·응답에는 포함하지 않습니다.', 'Slack 응답과 연결·읽기 타임아웃을 확인하며 전송 실패를 HTTP 오류로 반환합니다.'],
+      structure: [['src/main/java/io/github/parkwoong/slack/SlackController.java', '메시지 입력과 HTTP 응답'], ['src/main/java/io/github/parkwoong/slack/SlackWebhookClient.java', '웹훅 JSON 전송'], ['docs/slack-delivery-result.png', 'Slack 채널 수신 결과 화면']],
+      setup: 'JDK 8과 Maven으로 실행합니다. 실제 전송에는 README에 따라 SLACK_WEBHOOK_URL 환경 변수를 설정합니다.',
+      postmanNote: '웹훅 URL이 없으면 503 webhook_not_configured를 반환합니다. 공개 예시에는 실제 웹훅 주소를 넣지 않습니다.',
+      requests: [{name: 'Slack 메시지 전송', method: 'POST', path: '/api/slack/messages', mediaType: 'application/json', body: {text: 'Hello from the sample'}, expected: 'Slack 수신 시 HTTP 200, {"status":"sent"}'}],
     }},
   },
   {
