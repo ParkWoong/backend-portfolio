@@ -78,8 +78,8 @@ export const examples = [
     content: {ko: {
       title: 'JPA 엔티티와 Ehcache',
       summary: 'Ehcache 기반 JCache 매니저를 구성하고 Hibernate 엔티티에 읽기 전용 캐시를 적용합니다.',
-      features: ['ehcache.xml에서 JCache 매니저를 구성합니다.', 'WebFlux 함수형 경로에서 지정 캐시와 키의 삭제 결과를 확인할 수 있습니다.'],
-      structure: [['src/main/resources/ehcache.xml', '캐시 설정'], ['src/main/java/io/github/parkwoong/gateway/config/CacheConfig.java', 'JCache 매니저 등록'], ['src/main/java/io/github/parkwoong/gateway/handler/CacheEvictor.java', '지정 캐시 항목 삭제']],
+      features: ['ID와 값만 가진 CachedItem에 읽기 전용 캐시를 적용합니다.', 'WebFlux 함수형 경로에서 지정 캐시와 키의 삭제 결과를 확인할 수 있습니다.'],
+      structure: [['src/main/resources/ehcache.xml', '캐시 설정'], ['src/main/java/io/github/parkwoong/gateway/cache/CachedItem.java', '읽기 전용 캐시 엔티티'], ['src/main/java/io/github/parkwoong/gateway/config/CacheConfig.java', 'JCache 매니저 등록'], ['src/main/java/io/github/parkwoong/gateway/handler/CacheEvictor.java', '지정 캐시 항목 삭제']],
       requests: [{name: '없는 캐시의 항목 삭제 시도', method: 'GET', path: '/cache/evict?cacheName=missing&key=sample', expected: 'HTTP 200, false'}],
     }},
   },
@@ -101,9 +101,9 @@ export const examples = [
     content: {ko: {
       title: 'JPA Map·JSON 컬럼 변환',
       summary: 'JPA AttributeConverter를 사용해 엔티티의 Map 필드를 JSON 문자열로 저장하고 복원합니다.',
-      features: ['엔티티의 기본 쿼리와 헤더 필드에 @Convert를 적용합니다.', 'H2에 저장한 뒤 조회해 두 Map 값이 복원되는지 확인하는 테스트를 포함합니다.'],
-      structure: [['src/main/java/io/github/parkwoong/gateway/config/HashMapConverter.java', 'JSON과 Map 변환'], ['src/main/java/io/github/parkwoong/gateway/backend/', '엔티티와 JPA 저장소'], ['src/main/java/io/github/parkwoong/gateway/BackendController.java', '샘플 엔티티 저장·조회 API']],
-      requests: [{name: 'Map을 포함한 샘플 저장', method: 'POST', path: '/api/backends', mediaType: 'application/json', body: {"pattern": "sample", "url": "http://localhost:9090", "pathUrl": true, "defaultQueries": {"page": 1}, "defaultHeaders": {"X-Sample": "yes"}}, expected: 'HTTP 200, 저장된 엔티티'}, {name: 'Map이 복원된 샘플 조회', method: 'GET', path: '/api/backends/sample', expected: 'HTTP 200, defaultQueries와 defaultHeaders 필드'}],
+      features: ['JsonRecord의 attributes Map에 @Convert를 적용합니다.', 'H2에 저장한 뒤 조회해 Map 값이 복원되는지 확인합니다.'],
+      structure: [['src/main/java/io/github/parkwoong/gateway/config/HashMapConverter.java', 'JSON과 Map 변환'], ['src/main/java/io/github/parkwoong/gateway/record/', 'JSON 레코드와 JPA 저장소'], ['src/main/java/io/github/parkwoong/gateway/JsonRecordController.java', '레코드 저장·조회 API']],
+      requests: [{name: 'Map을 포함한 레코드 저장', method: 'POST', path: '/api/records', mediaType: 'application/json', body: {"id": "sample", "attributes": {"page": 1, "enabled": true}}, expected: 'HTTP 200, id와 attributes 필드'}, {name: 'Map이 복원된 레코드 조회', method: 'GET', path: '/api/records/sample', expected: 'HTTP 200, attributes의 page와 enabled 값'}],
     }},
   },
   {
@@ -207,18 +207,6 @@ export const examples = [
       features: ['RequestDecorator가 요청을 추적할 ID를 추가합니다.', 'HistoryLogger가 본문을 읽고 다시 제공하며 응답을 감쌉니다. 저장용 헤더와 본문은 마스킹합니다.'],
       structure: [['src/main/java/io/github/parkwoong/gateway/filter/', '요청 장식과 기록 필터'], ['src/main/java/io/github/parkwoong/gateway/history/', '기록 엔티티와 저장소'], ['src/test/java/io/github/parkwoong/gateway/FilterTest.java', '샘플 필터 테스트']],
       requests: [{name: '추적 필터를 거쳐 에코 호출', method: 'POST', path: '/sample', mediaType: 'text/plain', body: 'hello', expected: 'HTTP 200, hello 텍스트'}],
-    }},
-  },
-  {
-    repository: 'spring-webflux-proxy-test', group: 'lab', build: 'maven',
-    stack: ['Java 8', 'Spring WebFlux', 'WebClient', 'Spring Data JPA', 'H2'],
-    content: {ko: {
-      title: 'Spring WebFlux 라우팅 프록시',
-      summary: 'H2에서 등록된 목적지를 찾아 WebClient로 메서드·쿼리·헤더·바이트 본문을 전달합니다.',
-      features: ['함수형 라우터와 업스트림 전달 핸들러를 분리합니다.', 'WebClient에 연결 및 응답 타임아웃을 설정합니다.'],
-      structure: [['src/main/java/io/github/parkwoong/gateway/router/Router.java', '함수형 요청 라우팅'], ['src/main/java/io/github/parkwoong/gateway/handler/IngressHandler.java', '대상 조회와 HTTP 요청 전달'], ['src/main/java/io/github/parkwoong/gateway/config/WebClientConfig.java', 'HTTP 타임아웃 설정']],
-      setup: '샘플 경로가 가리키는 로컬 업스트림을 9090 포트에 준비합니다.',
-      requests: [{name: '등록된 로컬 업스트림 호출', method: 'GET', path: '/sample', expected: '업스트림이 정상일 때 HTTP 200과 해당 서버의 응답 본문'}],
     }},
   },
   {
