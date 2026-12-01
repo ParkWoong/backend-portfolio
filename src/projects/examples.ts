@@ -203,8 +203,8 @@ export const examples = [
     stack: ['Java 8', 'Spring WebFlux', 'Reactor', 'Spring Data JPA', 'H2'],
     content: {ko: {
       title: 'WebFlux 요청 추적과 기록 필터',
-      summary: '요청 ID를 부여하고 본문을 재사용하며, 마스킹된 HTTP 메타데이터를 H2에 기록합니다.',
-      features: ['RequestDecorator가 요청을 추적할 ID를 추가합니다.', 'HistoryLogger가 본문을 읽고 다시 제공하며 응답을 감쌉니다. 저장용 헤더와 본문은 마스킹합니다.'],
+      summary: 'transaction_id를 부여하고 본문을 재사용하며, 샘플 텍스트 본문과 선별한 헤더 값을 H2에 기록합니다.',
+      features: ['TransactionIdFilter가 요청의 transaction_id를 유지하거나 생성합니다.', 'HistoryLogger가 본문을 다시 제공하며 응답을 감쌉니다. 민감한 헤더 값은 가립니다.'],
       structure: [['src/main/java/io/github/parkwoong/gateway/filter/', '요청 장식과 기록 필터'], ['src/main/java/io/github/parkwoong/gateway/history/', '기록 엔티티와 저장소'], ['src/test/java/io/github/parkwoong/gateway/FilterTest.java', '샘플 필터 테스트']],
       requests: [{name: '추적 필터를 거쳐 에코 호출', method: 'POST', path: '/sample', mediaType: 'text/plain', body: 'hello', expected: 'HTTP 200, hello 텍스트'}],
     }},
