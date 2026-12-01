@@ -16,14 +16,13 @@ Postman 응답은 각 저장소의 샘플 설정과 README에서 확인한 예�
 
 ## 검토한 저장소 목록 (2026-12-01 기준)
 
-자기 참조를 피하기 위해 `backend-portfolio`를 제외하고 아래 저장소를 검토했다. 아래 커밋의 디렉터리, 빌드 설정, 애플리케이션 설정, README와 라우트를 기준으로 기술 스택, 프로젝트 구조, 로컬 Postman 예시를 작성했다. 요청 예시의 상태와 본문은 소스나 README 기준 예상 결과다. 외부 서비스 연동과 실거래 실행은 검증 범위에 포함되지 않았다.
+자기 참조를 피하기 위해 `backend-portfolio`와 프로필 저장소를 제외했다. 현재 공개 저장소 가운데 초기 저장소 범주를 제외한 항목만 카탈로그에 표시한다. 아래 커밋의 디렉터리, 빌드 설정, 애플리케이션 설정, README와 라우트를 기준으로 기술 스택, 프로젝트 구조, 로컬 Postman 예시를 작성했다. 요청 예시의 상태와 본문은 소스나 README 기준 예상 결과다. 외부 서비스 연동과 실거래 실행은 검증 범위에 포함되지 않았다.
 
 | 저장소 | 검토한 커밋 | 분류 |
 | --- | --- | --- |
 | `binance` | `6902b13` | 서비스 프로젝트 |
 | `upbit` | `d9d0ea4` | 서비스 프로젝트 |
 | `byPassWebFlux` | `a166b20` | 백엔드 실습 |
-| `separate_connection_pool` | `bb2c2ae` | 백엔드 실습 |
 | `java-json-mapping-test` | `b32fc39` | 백엔드 실습 |
 | `java-jwt-validation-test` | `2bdff39` | 백엔드 실습 |
 | `spring-async-audit-test` | `a006b98` | 백엔드 실습 |
@@ -34,20 +33,20 @@ Postman 응답은 각 저장소의 샘플 설정과 README에서 확인한 예�
 | `spring-jpa-json-converter-test` | `8cf391e` | 백엔드 실습 |
 | `spring-mvc-body-filter-test` | `d5d2c0a` | 백엔드 실습 |
 | `spring-mvc-exception-handler-test` | `b4181df` | 백엔드 실습 |
+| `spring-mybatis-dual-pool-test` | `2362590` | 백엔드 실습 |
 | `spring-mybatis-test` | `9a4619c` | 백엔드 실습 |
 | `spring-oauth2-token-request-test` | `1ce22f4` | 백엔드 실습 |
+| `spring-scheduling-test` | `4dc7347` | 백엔드 실습 |
+| `spring-slack-notification-test` | `dde0fcd` | 백엔드 실습 |
 | `spring-webclient-redis-token-filter-test` | `5418ab5` | 백엔드 실습 |
 | `spring-webflux-error-handler-test` | `ee41926` | 백엔드 실습 |
 | `spring-webflux-filter-test` | `028fcd3` | 백엔드 실습 |
 | `spring-webflux-sftp-test` | `0bb60e9` | 백엔드 실습 |
 | `coading_test` | `6ff8ed1` | 알고리즘 |
-| `sideJob` | `04fadb8` | 초기 저장소 |
-| `test_webflux` | `93349d7` | 초기 저장소 |
-| `webflux_sftp_server` | `7363943` | 초기 저장소 |
 
 ## 2026-11-24 대표 프로젝트 상세 분석
 
-2026-11-24 기준 GitHub 계정 `ParkWoong`의 공개 저장소 25개를 목록과 메타데이터로 살폈다. 그중 `binance`, `upbit`, `byPassWebFlux`, `separate_connection_pool`, `spring-async-audit-test`, `spring-webclient-redis-token-filter-test`의 README 존재 여부와 내용 또는 주요 커밋을 확인했다. 대표 두 프로젝트의 소스, Maven 설정, 애플리케이션 설정, 테스트, 커밋 이력을 상세 분석했다.
+2026-11-24 기준 GitHub 계정 `ParkWoong`의 저장소 목록과 메타데이터를 살폈다. 그중 `binance`, `upbit`, `byPassWebFlux`, `spring-async-audit-test`, `spring-webclient-redis-token-filter-test`의 README 존재 여부와 내용 또는 주요 커밋을 확인했다. 대표 두 프로젝트의 소스, Maven 설정, 애플리케이션 설정, 테스트, 커밋 이력을 상세 분석했다.
 
 `binance`는 실시간 외부 데이터 수신과 시간대별 상태 관리를, `spring-webclient-redis-token-filter-test`는 서비스 간 인증과 캐시 실패 처리, 테스트 설계를 보여준다. 두 예제를 함께 배치해 금융 데이터를 다루는 흐름과 인증 경계에서의 동작을 검토할 수 있게 했다.
 

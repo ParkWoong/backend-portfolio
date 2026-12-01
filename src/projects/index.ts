@@ -55,22 +55,6 @@ export const projects: readonly Project[] = [
       requests: [{name: '미러에 본문 보내기', method: 'POST', path: '/mirror', mediaType: 'text/plain', body: 'hello', expected: 'HTTP 200, hello 텍스트'}],
     }},
   },
-  {
-    repository: 'separate_connection_pool', group: 'lab', build: 'wrapper', directory: 'connection_pool',
-    stack: ['Java 17', 'Spring Boot', 'MyBatis', 'HikariCP', 'MySQL'],
-    content: {ko: {
-      title: '업무·로그 DB 커넥션 풀 분리',
-      summary: '업무 조회와 로그 적재에 각각 HikariCP 데이터소스와 MyBatis 세션을 연결하는 실습입니다.',
-      features: ['업무용과 로그용 DataSource, SqlSessionFactory, SqlSessionTemplate을 각각 정의합니다.', '패키지별 MapperScan으로 조회 및 로그 SQL이 해당 풀을 사용하도록 구성합니다.'],
-      structure: [
-        ['connection_pool/src/main/java/com/example/connection_pool/config/BatisConfig.java', '데이터소스와 MyBatis 세션 구성'],
-        ['connection_pool/src/main/java/com/example/connection_pool/service/TestService.java', '조회, 로그 적재 및 풀 식별'],
-        ['connection_pool/src/main/resources/mybatis/', '업무 조회와 로그 INSERT 매퍼 XML'],
-      ],
-      setup: 'JDK 17과 로컬 MySQL을 사용합니다. 매퍼 XML이 기대하는 테이블과 업무·로그 풀 설정을 직접 구성해야 합니다.',
-      requests: [{name: '샘플 행 조회', method: 'GET', path: '/data/1', expected: '테스트 DB에 ID 1의 행을 준비한 뒤 조회 결과를 확인합니다.'}],
-    }},
-  },
   ...examples,
   {
     repository: 'coading_test', group: 'algorithm', commands: ['javac Back2178.java', 'java Back2178'],
@@ -82,41 +66,6 @@ export const projects: readonly Project[] = [
       structure: [['Back2178.java', '미로를 너비 우선 탐색'], ['Back1717.java', '서로소 집합의 합치기와 조회'], ['Back1920.java', '정렬과 수 찾기']],
       setup: 'JDK에서 개별 Java 파일을 컴파일하고 해당 문제의 입력을 표준 입력으로 전달합니다.',
       postmanNote: '표준 입력과 출력으로 실행하는 CLI 풀이입니다.',
-    }},
-  },
-  {
-    repository: 'sideJob', group: 'starter', build: 'wrapper', directory: 'woong',
-    stack: ['Java 17', 'Spring Boot', 'WebClient', 'Selenium', 'Jsoup'],
-    content: {ko: {
-      title: '웹 콘텐츠 수집 실험 초안',
-      summary: 'WebClient HTTP 호출과 Selenium 페이지 로딩을 실험하기 위한 Spring Boot 초기 코드입니다.',
-      features: ['외부 HTTP 호출용 서비스와 브라우저 드라이버 설정을 분리합니다.', '동적 페이지 로딩 메서드와 콘텐츠 서비스의 호출 골격이 있습니다. 수집 결과 반환은 미완성입니다.'],
-      structure: [['woong/src/main/java/com/example/woong/config/', 'WebClient와 Selenium 설정'], ['woong/src/main/java/com/example/woong/service/', '동적 페이지 수집 골격과 HTTP 호출 서비스'], ['woong/pom.xml', 'Maven 설정과 의존성']],
-      setup: 'JDK 17로 woong 디렉터리에서 빌드합니다. 브라우저 연동은 로컬 드라이버 환경을 필요로 합니다.',
-      postmanNote: '현재 검토한 커밋은 호출 가능한 애플리케이션 API를 정의하기 전 단계입니다.',
-    }},
-  },
-  {
-    repository: 'test_webflux', group: 'starter', build: 'wrapper',
-    stack: ['Java 17', 'Spring Boot', 'Spring WebFlux', 'MyBatis', 'H2'],
-    content: {ko: {
-      title: 'Spring WebFlux 초기 프로젝트',
-      summary: 'WebFlux·MyBatis·H2 의존성과 컨텍스트 테스트를 갖춘 Spring Boot 시작 구조입니다.',
-      features: ['메인 애플리케이션 클래스와 Maven Wrapper를 포함합니다.', '스프링 컨텍스트 로딩 테스트 파일을 제공합니다.'],
-      structure: [['src/main/java/com/woong/webflux/WebfluxApplication.java', 'Spring Boot 진입점'], ['src/test/java/com/woong/webflux/WebfluxApplicationTests.java', '컨텍스트 초기화 테스트'], ['pom.xml', 'WebFlux, MyBatis, H2 의존성']],
-      setup: 'JDK 17 환경에서 Maven Wrapper로 실행합니다.',
-      postmanNote: '현재 소스는 초기 애플리케이션과 테스트를 담고 있으며 HTTP 라우트 선언은 확인되지 않았습니다.',
-    }},
-  },
-  {
-    repository: 'webflux_sftp_server', group: 'starter', stack: [],
-    content: {ko: {
-      title: 'WebFlux SFTP 서버 저장소',
-      summary: '초기 README를 등록한 저장소입니다. 구현 코드를 갖춘 SFTP 업로드·다운로드 예제는 별도 프로젝트에서 볼 수 있습니다.',
-      features: [],
-      structure: [['README.md', '저장소 이름을 기록한 초기 문서']],
-      setup: '현재 커밋에서 실행 가능한 소스와 빌드 파일을 확인할 수 없습니다.',
-      postmanNote: 'HTTP 요청 예시는 구현된 WebFlux SFTP 업로드·다운로드 프로젝트에서 볼 수 있습니다.',
     }},
   },
 ]

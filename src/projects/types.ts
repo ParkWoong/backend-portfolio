@@ -1,4 +1,4 @@
-export const projectGroups = ['project', 'lab', 'algorithm', 'starter'] as const
+export const projectGroups = ['project', 'lab', 'algorithm'] as const
 export type ProjectGroup = (typeof projectGroups)[number]
 
 type PostmanRequest = {

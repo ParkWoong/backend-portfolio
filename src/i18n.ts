@@ -11,7 +11,7 @@ const ko = {
   catalogTitle: 'GitHub 프로젝트 카탈로그',
   repositories: '개 공개 저장소',
   collectionDescription: '저장소별 기술 스택과 실행 방법을 확인할 수 있습니다.',
-  groups: {project: '서비스 프로젝트', lab: '백엔드 실습', algorithm: '알고리즘', starter: '초기 저장소'},
+  groups: {project: '서비스 프로젝트', lab: '백엔드 실습', algorithm: '알고리즘'},
   filter: '프로젝트 분류',
   all: '전체',
   seeDetails: '상세 보기',
